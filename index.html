@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Inbound - CNS Bengkulu</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6f4;
+    color: #24352e;
+}
+
+header {
+    background: #173b35;
+    color: white;
+    padding: 25px 30px;
+}
+
+header h1 {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin-top: 7px;
+    color: #c9dcd3;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #718078;
+    font-size: 14px;
+}
+
+.card {
+    background: white;
+    border-radius: 13px;
+    padding: 23px;
+    margin-bottom: 20px;
+    border: 1px solid #e1e9e4;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.scan-area {
+    border: 2px dashed #a9c2b5;
+    background: #f6faf7;
+    border-radius: 12px;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.scan-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.scan-area p {
+    color: #718078;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+button {
+    background: #1c5948;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+button:hover {
+    background: #123d32;
+}
+
+#preview {
+    max-width: 100%;
+    max-height: 300px;
+    display: none;
+    margin: 18px auto 0;
+    border-radius: 8px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.info-box {
+    background: #f5f8f6;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.info-box p {
+    color: #718078;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.info-box h2 {
+    font-size: 25px;
+    color: #1c5948;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 13px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e5ebe7;
+}
+
+th {
+    background: #edf4ef;
+    color: #315343;
+}
+
+.empty {
+    text-align: center;
+    color: #87948d;
+    padding: 30px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #87948d;
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 20px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .table-area {
+        overflow-x: auto;
+    }
+}
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field label {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.field input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d1d9d4;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .vehicle-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>SMART INBOUND</h1>
+    <p>CNS BENGKULU | INBOUND MANAGEMENT SYSTEM</p>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Inbound Dashboard</h2>
+        <p>Digitalisasi Pencatatan dan Persiapan Penerimaan Barang</p>
+    </div>
+
+    <div class="card">
+    <h3>01. Informasi Kendaraan</h3>
+
+   <div class="vehicle-grid">
+    <div class="field">
+        <label for="ekspedisi">Nama Ekspedisi</label>
+        <input type="text" id="ekspedisi" placeholder="Masukkan nama ekspedisi">
+    </div>
+
+    <div class="field">
+        <label for="noSPE">Nomor SPE</label>
+        <input type="text" id="noSPE" placeholder="Masukkan nomor SPE">
+    </div>
+
+    <div class="field">
+        <label for="noPolisi">Nomor Polisi</label>
+        <input type="text" id="noPolisi" placeholder="Masukkan nomor polisi">
+    </div>
+</div>
+</div>
+    <div class="card">
+        <h3>02. Scan Surat Jalan</h3>
+        <div class="field">
+    <label for="suratJalan">Pilih Surat Jalan</label>
+    <select id="suratJalan">
+        <option value="1">Surat Jalan 1</option>
+        <option value="2">Surat Jalan 2</option>
+        <option value="3">Surat Jalan 3</option>
+        <option value="4">Surat Jalan 4</option>
+    </select>
+</div>
+
+        <div class="scan-area">
+            <div class="scan-icon">📄</div>
+           <h3>Scan Surat Jalan</h3>
+            <p>Arahkan kamera HP ke surat jalan untuk mengambil gambar.</p>
+
+            <input
+                type="file"
+                id="document"
+                accept="image/*"
+                capture="environment"
+                hidden
+            >
+
+            <button onclick="document.getElementById('document').click()">
+            + Buka Kamera
+            </button>
+
+            <img id="preview" alt="Preview surat jalan">
+            <p id="fileName"></p>
+
+<button id="readOCR">Baca Surat Jalan</button>
+
+<p id="ocrStatus"></p>
+
+<textarea
+    id="ocrResult"
+    rows="10"
+    style="width:100%; margin-top:15px; padding:10px;"
+    placeholder="Hasil pembacaan surat jalan akan muncul di sini..."
+></textarea>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>02. Informasi Persiapan Palet</h3>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <p>Total SKU</p>
+                <h2>0</h2>
+            </div>
+
+            <div class="info-box">
+                <p>Total Karton</p>
+                <h2>0</h2>
+            </div>
+
+            <div class="info-box">
+                <p>Kebutuhan Palet</p>
+                <h2>0</h2>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>03. Inbound Worksheet</h3>
+
+        <div class="table-area">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kode Barang</th>
+                        <th>Nama Produk</th>
+                        <th>Qty SJ</th>
+                        <th>Karton/Palet</th>
+                        <th>Jumlah Palet</th>
+                        <th>Sisa Karton</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="6" class="empty">
+                            Belum ada data surat jalan.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    SMART INBOUND | CNS BENGKULU
+    <br>
+    Operational Improvement Project - OJT 2
+</footer>
+
+<script>
+const documentInput = document.getElementById("document");
+
+documentInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+        const preview = document.getElementById("preview");
+
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+
+        document.getElementById("fileName").textContent =
+            "File dipilih: " + file.name;
+    }
+});
+
+document.getElementById("readOCR").addEventListener("click", async function() {
+
+    const file = document.getElementById("document").files[0];
+
+    if (!file) {
+        alert("Silakan upload surat jalan terlebih dahulu!");
+        return;
+    }
+
+    const status = document.getElementById("ocrStatus");
+    const result = document.getElementById("ocrResult");
+
+    status.textContent = "Sedang membaca surat jalan...";
+
+    try {
+        const hasil = await Tesseract.recognize(
+            file,
+            "eng",
+            {
+                logger: function(info) {
+                    if (info.status) {
+                        status.textContent =
+                            info.status + " " +
+                            Math.round((info.progress || 0) * 100) + "%";
+                    }
+                }
+            }
+        );
+
+        result.value = hasil.data.text;
+
+        
+const teks = hasil.data.text;
+
+const cocok = teks.match(
+    /(\d{5})[\s\S]{0,100}?\bCAR\b\s*([\d.,]+)/i
+);
+
+if (cocok) {
+    status.textContent =
+        "SKU: " + cocok[1] +
+        " | SAT: CAR" +
+        " | JUMLAH: " + cocok[2];
+} else {
+    status.textContent =
+        "OCR selesai, tetapi data belum terbaca sempurna.";
+}
+
+            
+
+    } catch (error) {
+        status.textContent = "OCR gagal: " + error.message;
+    }
+
+});
+
+</script>
+
+
+</body>
+</html>
