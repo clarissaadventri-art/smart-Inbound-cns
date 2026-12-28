@@ -422,8 +422,7 @@ const barangTerbaca = [];
 
 daftarBarang.forEach(baris => {
     const cocok = baris.match(
-        /^\s*(\d{5,6})\s+(.+?)\s*[\|]?\s*CAR\s+([\d.,]+)/i
-    );
+    /(?:^|\s|\|)(\d{5,6})\s+(.+?)\s*[\[|]?\s*CAR\s*([\d.,]+)/i
 
     if (cocok) {
         barangTerbaca.push({
