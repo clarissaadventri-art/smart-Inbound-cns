@@ -411,20 +411,43 @@ document.getElementById("readOCR").addEventListener("click", async function() {
         result.value = hasil.data.text;
 
         
+
 const teks = hasil.data.text;
 
-const cocok = teks.match(
-    /(\d{5})[\s\S]{0,100}?\bCAR\b\s*([\d.,]+)/i
-);
+const daftarBarang = teks.split("\n")
+    .map(baris => baris.trim())
+    .filter(baris => baris.length > 0);
 
-if (cocok) {
+const barangTerbaca = [];
+
+daftarBarang.forEach(baris => {
+    const cocok = baris.match(
+        /^\s*(\d{5,6})\s+(.+?)\s*[\|]?\s*CAR\s+([\d.,]+)/i
+    );
+
+    if (cocok) {
+        barangTerbaca.push({
+            pcode: cocok[1],
+            nama: cocok[2].trim(),
+            satuan: "CAR",
+            jumlah: cocok[3].replace(/[.,]/g, "")
+        });
+    }
+});
+
+if (barangTerbaca.length > 0) {
     status.textContent =
-        "SKU: " + cocok[1] +
-        " | SAT: CAR" +
-        " | JUMLAH: " + cocok[2];
+        "OCR selesai. Ditemukan " + barangTerbaca.length +
+        " baris barang:\n\n" +
+        barangTerbaca.map((barang, index) =>
+            (index + 1) + ". PCode: " + barang.pcode +
+            " | " + barang.nama +
+            " | " + barang.satuan +
+            " | Qty: " + barang.jumlah
+        ).join("\n");
 } else {
     status.textContent =
-        "OCR selesai, tetapi data belum terbaca sempurna.";
+        "OCR selesai, tetapi belum ada baris barang yang berhasil dikenali. Periksa hasil OCR.";
 }
 
             
