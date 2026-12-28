@@ -367,6 +367,7 @@ const documentInput = document.getElementById("document");
 
 documentInput.addEventListener("change", function() {
     const file = this.files[0];
+    alert(file ? "Foto berhasil diterima: " + file.name : "Foto belum diterima");
 
     if (file) {
         const preview = document.getElementById("preview");
