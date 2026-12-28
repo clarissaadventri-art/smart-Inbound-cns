@@ -343,13 +343,13 @@ footer {
                     </tr>
                 </thead>
 
-                <tbody>
-                    <tr>
-                        <td colspan="6" class="empty">
-                            Belum ada data surat jalan.
-                        </td>
-                    </tr>
-                </tbody>
+<tbody id="tabelBarang">
+    <tr>
+        <td colspan="6" class="empty">
+            Belum ada data surat jalan.
+        </td>
+    </tr>
+</tbody>
             </table>
         </div>
     </div>
@@ -434,19 +434,32 @@ daftarBarang.forEach(baris => {
     }
 });
 
+const tabelBarang = document.getElementById("tabelBarang");
+
 if (barangTerbaca.length > 0) {
+    tabelBarang.innerHTML = "";
+
+    barangTerbaca.forEach(barang => {
+        const baris = document.createElement("tr");
+
+        baris.innerHTML = `
+            <td>${barang.pcode}</td>
+            <td>${barang.nama}</td>
+            <td>${barang.jumlah}</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        `;
+
+        tabelBarang.appendChild(baris);
+    });
+
     status.textContent =
         "OCR selesai. Ditemukan " + barangTerbaca.length +
-        " baris barang:\n\n" +
-        barangTerbaca.map((barang, index) =>
-            (index + 1) + ". PCode: " + barang.pcode +
-            " | " + barang.nama +
-            " | " + barang.satuan +
-            " | Qty: " + barang.jumlah
-        ).join("\n");
+        " baris barang. Periksa kembali hasilnya.";
 } else {
     status.textContent =
-        "OCR selesai, tetapi belum ada baris barang yang berhasil dikenali. Periksa hasil OCR.";
+        "OCR selesai, tetapi belum ada baris barang yang berhasil dikenali.";
 }
 
             
