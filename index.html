@@ -447,13 +447,18 @@ if (barangTerbaca.length > 0) {
         baris.innerHTML = `
             <td>${barang.pcode}</td>
             <td>${barang.nama}</td>
-            <td>${barang.jumlah}</td>
+            <td><input type="number" value="${barang.jumlah}" min="0" style="width:80px; padding:6px;"></td>
             <td>-</td>
             <td>-</td>
             <td>-</td>
         `;
 
         tabelBarang.appendChild(baris);
+        const inputQty = baris.querySelector("input");
+
+inputQty.addEventListener("input", function() {
+    barang.jumlah = Number(this.value);
+});
     });
 
     status.textContent =
